@@ -5,7 +5,11 @@ import { Sidebar } from './Sidebar'
 
 export function AppLayout() {
   const { pathname } = useLocation()
-  useEffect(() => window.scrollTo(0, 0), [pathname])
+  useEffect(() => {
+    // Braces matter: scrollTo returns a Promise in recent browsers, and React
+    // would try to call a returned value as the effect cleanup.
+    window.scrollTo(0, 0)
+  }, [pathname])
 
   return (
     <div className="nav:flex-row flex min-h-dvh flex-col">
