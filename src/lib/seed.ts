@@ -1,0 +1,188 @@
+import type { Item, ItemDraft } from './types'
+
+export const SEED_NOTICE = 'Scholarship details change every year, check the official site.'
+
+const scholarships: ItemDraft[] = [
+  {
+    type: 'scholarship',
+    name: 'Eiffel Excellence Scholarship',
+    provider: 'French Ministry for Europe and Foreign Affairs (Campus France)',
+    country: 'France',
+    level: 'Master',
+    status: 'Interested',
+    covers:
+      'Monthly allowance, return flight, health insurance, cultural activities. Tuition is not covered.',
+    eligibility: 'Master and PhD candidates nominated by a French institution.',
+    url: 'https://www.campusfrance.org/en/eiffel-scholarship-program-of-excellence',
+    notes: 'You apply through the French university, not directly.',
+  },
+  {
+    type: 'scholarship',
+    name: 'DAAD Scholarships',
+    provider: 'DAAD, German Academic Exchange Service',
+    country: 'Germany',
+    level: 'Master',
+    status: 'Interested',
+    covers: 'Monthly stipend, travel allowance, health insurance (varies by programme).',
+    eligibility: 'Graduates for Master or PhD; several programmes for developing countries.',
+    url: 'https://www.daad.de/en/',
+    notes: 'Use the DAAD scholarship database to find the right programme.',
+  },
+  {
+    type: 'scholarship',
+    name: 'Türkiye Bursları',
+    provider: 'Government of Türkiye',
+    country: 'Turkey',
+    level: 'Other',
+    status: 'Interested',
+    covers: 'Tuition, monthly stipend, accommodation, flight, health insurance, Turkish language course.',
+    eligibility: 'International students for Bachelor, Master and PhD.',
+    url: 'https://www.turkiyeburslari.gov.tr/',
+  },
+  {
+    type: 'scholarship',
+    name: 'Erasmus Mundus Joint Masters',
+    provider: 'European Union',
+    country: 'Europe',
+    level: 'Master',
+    status: 'Interested',
+    covers: 'Participation costs, travel and a monthly allowance.',
+    eligibility: 'Master students from any country; apply to each consortium.',
+    url: 'https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en',
+  },
+  {
+    type: 'scholarship',
+    name: 'Chevening Scholarships',
+    provider: 'UK Government (FCDO)',
+    country: 'United Kingdom',
+    level: 'Master',
+    status: 'Interested',
+    covers: 'One-year Master: tuition, living allowance, flights.',
+    eligibility: 'Graduates with work experience; check that your country is eligible.',
+    url: 'https://www.chevening.org/scholarships/',
+  },
+  {
+    type: 'scholarship',
+    name: 'AMCI Scholarship',
+    provider: 'Moroccan Agency for International Cooperation',
+    country: 'Morocco',
+    level: 'Other',
+    status: 'Interested',
+    covers: 'Study grant for students from partner countries.',
+    eligibility: 'Usually applied for through your home country’s ministry.',
+    url: 'https://www.amci.ma/',
+  },
+  {
+    type: 'scholarship',
+    name: 'Chinese Government Scholarship (CSC)',
+    provider: 'China Scholarship Council',
+    country: 'China',
+    level: 'Other',
+    status: 'Interested',
+    covers: 'Tuition, accommodation, monthly stipend, insurance.',
+    url: 'https://www.campuschina.org/',
+  },
+  {
+    type: 'scholarship',
+    name: 'Fulbright Foreign Student Program',
+    provider: 'U.S. Department of State',
+    country: 'United States',
+    level: 'Master',
+    status: 'Interested',
+    covers: 'Tuition, living stipend, travel, insurance (varies by country).',
+    eligibility: 'Apply through the U.S. Embassy or Fulbright commission in your country.',
+    url: 'https://foreign.fulbrightonline.org/',
+  },
+  {
+    type: 'scholarship',
+    name: 'MEXT Scholarship',
+    provider: 'Japanese Government (MEXT)',
+    country: 'Japan',
+    level: 'Other',
+    status: 'Interested',
+    covers: 'Tuition, monthly allowance, flight.',
+    eligibility: 'Through the Japanese Embassy or a Japanese university.',
+    url: 'https://www.studyinjapan.go.jp/en/',
+  },
+]
+
+const resources: ItemDraft[] = (
+  [
+    ['Campus France', 'Country platform', 'France', 'https://www.campusfrance.org/en'],
+    [
+      'Études en France platform',
+      'Admission portal',
+      'France',
+      'https://pastel.diplomatie.gouv.fr/etudesenfrance/',
+    ],
+    ['uni-assist', 'Admission portal', 'Germany', 'https://www.uni-assist.de/en/'],
+    [
+      'DAAD program search',
+      'Program search',
+      'Germany',
+      'https://www.daad.de/en/study-and-research-in-germany/',
+    ],
+    ['Mastersportal', 'Program search', undefined, 'https://www.mastersportal.com/'],
+    [
+      'TCF / DELF (France Éducation International)',
+      'Language test',
+      'France',
+      'https://www.france-education-international.fr/',
+    ],
+    ['IELTS', 'Language test', undefined, 'https://ielts.org/'],
+    ['Europass CV', 'CV and letters', 'Europe', 'https://europass.europa.eu/'],
+  ] as const
+).map(([name, category, country, url]) => ({ type: 'resource', name, category, country, url }))
+
+const programs: ItemDraft[] = [
+  {
+    type: 'program',
+    name: 'Sample: Master Cloud & Networks',
+    university: 'Sample university',
+    country: 'France',
+    level: 'Master',
+    language: 'French',
+    currency: 'EUR',
+    tuitionPerYear: 3900,
+    livingPerMonth: 800,
+    status: 'Interested',
+    requirements: 'Licence in IT, TCF B2, CV, motivation letter, transcripts.',
+    admissionUrl: 'https://pastel.diplomatie.gouv.fr/etudesenfrance/',
+    notes: 'Sample entry. Delete it or replace it with a real program.',
+  },
+  {
+    type: 'program',
+    name: 'Sample: MSc Data Science',
+    university: 'Sample technical university',
+    country: 'Germany',
+    level: 'Master',
+    language: 'English',
+    currency: 'EUR',
+    tuitionPerYear: 0,
+    livingPerMonth: 1000,
+    status: 'Preparing',
+    requirements: 'Bachelor in CS or Maths, IELTS 6.5, uni-assist application.',
+    notes: 'Sample entry. Delete it or replace it with a real program.',
+  },
+  {
+    type: 'program',
+    name: 'Sample: Master Computer Engineering',
+    university: 'Sample university',
+    country: 'Turkey',
+    level: 'Master',
+    language: 'English',
+    currency: 'USD',
+    tuitionPerYear: 2500,
+    livingPerMonth: 400,
+    status: 'Interested',
+    requirements: 'Bachelor degree, English test.',
+    notes: 'Sample entry. Delete it or replace it with a real program.',
+  },
+]
+
+export function buildSeed(now: Date = new Date()): Item[] {
+  const iso = now.toISOString()
+  return [...programs, ...scholarships, ...resources].map(
+    (draft) => ({ ...draft, id: crypto.randomUUID(), createdAt: iso, updatedAt: iso }) as Item,
+  )
+}
