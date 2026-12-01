@@ -60,7 +60,11 @@ function Field({ id, label, wide, error, children }: FieldProps) {
   )
 }
 
-const N = (v: string) => (v.trim() === '' || !Number.isFinite(Number(v)) ? undefined : Number(v))
+/** Live-preview parse: empty, missing or invalid input counts as "not set". */
+const N = (v: string | undefined) => {
+  const t = (v ?? '').trim()
+  return t === '' || !Number.isFinite(Number(t)) ? undefined : Number(t)
+}
 
 export function ItemFormDialog({ target, onClose }: { target: FormTarget | null; onClose: () => void }) {
   const { items, getItem, addItem, updateItem } = useStore()
