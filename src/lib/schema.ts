@@ -91,7 +91,7 @@ function describeIssue(error: z.ZodError, input: unknown): string {
     const field = path.slice(2).join('.') || 'item'
     return `Item ${label}: ${field} ${issue.message}.`
   }
-  return `Not a Study Abroad Hub backup (${path.join('.') || 'file'}: ${issue.message}).`
+  return `Not a Study Abroad backup (${path.join('.') || 'file'}: ${issue.message}).`
 }
 
 /**

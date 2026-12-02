@@ -10,7 +10,7 @@ export function Logo({ showName = true, className }: { showName?: boolean; class
         'focus-visible:ring-ring/50 flex items-center gap-2.5 rounded-xl text-lg font-bold outline-none focus-visible:ring-3',
         className,
       )}
-      aria-label={showName ? undefined : 'Study Abroad Hub, dashboard'}
+      aria-label={showName ? undefined : 'Study Abroad, dashboard'}
     >
       <span
         className="bg-primary text-on-primary grid size-9 flex-none place-items-center rounded-xl"
@@ -18,7 +18,7 @@ export function Logo({ showName = true, className }: { showName?: boolean; class
       >
         <NotebookTabs className="size-5" />
       </span>
-      {showName && <span>Study Abroad Hub</span>}
+      {showName && <span>Study Abroad</span>}
     </Link>
   )
 }

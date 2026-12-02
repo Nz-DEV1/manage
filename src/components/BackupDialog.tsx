@@ -50,7 +50,7 @@ export function BackupDialog({ open, onOpenChange }: { open: boolean; onOpenChan
 
   const share = async () => {
     try {
-      await navigator.share({ files: [file()], title: 'Study Abroad Hub backup' })
+      await navigator.share({ files: [file()], title: 'Study Abroad backup' })
     } catch {
       /* user cancelled */
     }
